@@ -1,0 +1,22 @@
+# CI for the public repository github.com/postilon/postilon-dotnet, which is this folder.
+# (In Postilon's monorepo this file is not at the root, so GitHub ignores it there.)
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: |
+            8.0.x
+            10.0.x
+      - run: dotnet run --project tests
+      - run: DOTNET_ROLL_FORWARD=LatestMajor dotnet run --project tests
+      - run: dotnet pack src -c Release

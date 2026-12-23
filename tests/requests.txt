@@ -1,0 +1,176 @@
+Analytics.GetAsync: GET /v1/analytics?limit=5
+ApiKeys.CreateAsync: POST /v1/api-keys {"x":1}
+ApiKeys.DeleteAsync: DELETE /v1/api-keys/apiKeyId
+ApiKeys.ListAsync: GET /v1/api-keys?limit=5
+ApiKeys.PauseAsync: POST /v1/api-keys/apiKeyId/pause
+ApiKeys.ResumeAsync: POST /v1/api-keys/apiKeyId/resume
+ApiKeys.RevokeAsync: POST /v1/api-keys/apiKeyId/revoke
+Automations.ActivateAsync: POST /v1/automations/automationId/activate
+Automations.CancelRunAsync: POST /v1/automations/automationId/runs/runId/cancel
+Automations.CreateAsync: POST /v1/automations {"x":1}
+Automations.DeleteAsync: DELETE /v1/automations/automationId
+Automations.DuplicateAsync: POST /v1/automations/automationId/duplicate
+Automations.GetAsync: GET /v1/automations/automationId
+Automations.GetRunAsync: GET /v1/automations/automationId/runs/runId
+Automations.ListAsync: GET /v1/automations?limit=5
+Automations.ListRunsAsync: GET /v1/automations/automationId/runs?limit=5
+Automations.PauseAsync: POST /v1/automations/automationId/pause
+Automations.RetryRunAsync: POST /v1/automations/automationId/runs/runId/retry
+Automations.TestStepAsync: POST /v1/automations/automationId/steps/stepKey/test {"x":1}
+Automations.UpdateAsync: PATCH /v1/automations/automationId {"x":1}
+Broadcasts.CancelAsync: POST /v1/broadcasts/broadcastId/cancel
+Broadcasts.ChooseWinnerAsync: POST /v1/broadcasts/broadcastId/winner {"winner":"winner"}
+Broadcasts.CreateAsync: POST /v1/broadcasts {"x":1}
+Broadcasts.DeleteAsync: DELETE /v1/broadcasts/broadcastId
+Broadcasts.DuplicateAsync: POST /v1/broadcasts/broadcastId/duplicate
+Broadcasts.GetAsync: GET /v1/broadcasts/broadcastId
+Broadcasts.ListAsync: GET /v1/broadcasts?limit=5
+Broadcasts.ListRecipientsAsync: GET /v1/broadcasts/broadcastId/recipients?limit=5
+Broadcasts.SendAsync: POST /v1/broadcasts/broadcastId/send {"x":1}
+Broadcasts.TestAsync: POST /v1/broadcasts/broadcastId/test {"x":1}
+Broadcasts.UpdateAsync: PATCH /v1/broadcasts/broadcastId {"x":1}
+ContactProperties.CreateAsync: POST /v1/contact-properties {"x":1}
+ContactProperties.DeleteAsync: DELETE /v1/contact-properties/propertyId
+ContactProperties.GetAsync: GET /v1/contact-properties/propertyId
+ContactProperties.ListAsync: GET /v1/contact-properties
+ContactProperties.UpdateAsync: PATCH /v1/contact-properties/propertyId {"x":1}
+Contacts.AddToSegmentAsync: POST /v1/contacts/contact/segments/segmentId
+Contacts.CreateAsync: POST /v1/contacts {"x":1}
+Contacts.DeleteAsync: DELETE /v1/contacts/contact
+Contacts.ExportCsvAsync: GET /v1/contacts/export.csv
+Contacts.GetAsync: GET /v1/contacts/contact
+Contacts.GetImportAsync: GET /v1/contacts/imports/importId
+Contacts.ImportCsvAsync: POST /v1/contacts/imports (form)
+Contacts.ListAsync: GET /v1/contacts?limit=5
+Contacts.ListConsentsAsync: GET /v1/contacts/contact/consents?limit=5
+Contacts.ListImportsAsync: GET /v1/contacts/imports
+Contacts.ListSegmentsAsync: GET /v1/contacts/contact/segments
+Contacts.ListTopicsAsync: GET /v1/contacts/contact/topics
+Contacts.RemoveFromSegmentAsync: DELETE /v1/contacts/contact/segments/segmentId
+Contacts.UpdateAsync: PATCH /v1/contacts/contact {"x":1}
+Contacts.UpdateTopicsAsync: PATCH /v1/contacts/contact/topics {"x":1}
+Credits.GetAsync: GET /v1/credits?limit=5
+Credits.ListLedgerAsync: GET /v1/credits/ledger?limit=5
+Domains.CreateAsync: POST /v1/domains {"x":1}
+Domains.DeleteAsync: DELETE /v1/domains/domainId
+Domains.DeleteTrackingAsync: DELETE /v1/domains/domainId/tracking
+Domains.GetAsync: GET /v1/domains/domainId
+Domains.GetConnectLinkAsync: GET /v1/domains/domainId/connect-link
+Domains.GetDmarcReportAsync: GET /v1/domains/domainId/dmarc?limit=5
+Domains.GetTrackingAsync: GET /v1/domains/domainId/tracking
+Domains.GetZoneFileAsync: GET /v1/domains/domainId/zone-file
+Domains.ListAsync: GET /v1/domains?limit=5
+Domains.SetTrackingAsync: PUT /v1/domains/domainId/tracking {"x":1}
+Domains.UpdateAsync: PATCH /v1/domains/domainId {"x":1}
+Domains.VerifyAsync: POST /v1/domains/domainId/verify
+Domains.VerifyTrackingAsync: POST /v1/domains/domainId/tracking/verify
+Emails.CancelAsync: POST /v1/emails/emailId/cancel
+Emails.CheckAsync: POST /v1/emails/check {"x":1}
+Emails.ExportCsvAsync: GET /v1/emails/export.csv?limit=5
+Emails.GetAsync: GET /v1/emails/emailId
+Emails.ListAsync: GET /v1/emails?limit=5
+Emails.SendAsync: POST /v1/emails {"x":1}
+Emails.SendBatchAsync: POST /v1/emails/batch {"x":1}
+Emails.ShareAsync: POST /v1/emails/emailId/share
+Emails.UpdateAsync: PATCH /v1/emails/emailId {"x":1}
+Emails.ValidateAsync: POST /v1/emails/validate {"email":"email"}
+Emails.ValidateBatchAsync: POST /v1/emails/validate/batch {"emails":["a@example.com"]}
+Events.CreateAsync: POST /v1/events {"x":1}
+Events.DeleteAsync: DELETE /v1/events/eventId
+Events.GetAsync: GET /v1/events/eventId
+Events.ListAsync: GET /v1/events
+Events.SendAsync: POST /v1/events/send {"x":1}
+Events.UpdateAsync: PATCH /v1/events/eventId {"x":1}
+Files.DeleteAsync: DELETE /v1/files/fileId
+Files.ListAsync: GET /v1/files?limit=5
+Files.UploadAsync: POST /v1/files {"x":1}
+Forms.CreateAsync: POST /v1/forms {"x":1}
+Forms.DeleteAsync: DELETE /v1/forms/formId
+Forms.GetAsync: GET /v1/forms/formId
+Forms.ListAsync: GET /v1/forms
+Forms.ListSubmissionsAsync: GET /v1/forms/formId/submissions?limit=5
+Forms.UpdateAsync: PATCH /v1/forms/formId {"x":1}
+ForwardingRules.CreateAsync: POST /v1/forwarding-rules {"x":1}
+ForwardingRules.DeleteAsync: DELETE /v1/forwarding-rules/ruleId
+ForwardingRules.GetAsync: GET /v1/forwarding-rules/ruleId
+ForwardingRules.ListAsync: GET /v1/forwarding-rules
+ForwardingRules.UpdateAsync: PATCH /v1/forwarding-rules/ruleId {"x":1}
+Inbound.AttachmentAsync: GET /v1/inbound/inboundId/attachments/2
+Inbound.ForwardAsync: POST /v1/inbound/inboundId/forward {"x":1}
+Inbound.GetAsync: GET /v1/inbound/inboundId
+Inbound.ListAsync: GET /v1/inbound?limit=5
+Inbound.RawAsync: GET /v1/inbound/inboundId/raw
+Inboxes.AddDraftAttachmentAsync: POST /v1/inboxes/inboxId/drafts/draftId/attachments {"x":1}
+Inboxes.AddThreadLabelsAsync: POST /v1/inboxes/inboxId/threads/threadId/labels {"x":1}
+Inboxes.CreateAsync: POST /v1/inboxes {"x":1}
+Inboxes.CreateDraftAsync: POST /v1/inboxes/inboxId/drafts {"x":1}
+Inboxes.CreateLabelAsync: POST /v1/inboxes/inboxId/labels {"x":1}
+Inboxes.DeleteAsync: DELETE /v1/inboxes/inboxId
+Inboxes.DeleteDraftAsync: DELETE /v1/inboxes/inboxId/drafts/draftId
+Inboxes.DeleteDraftAttachmentAsync: DELETE /v1/inboxes/inboxId/drafts/draftId/attachments/attachmentId
+Inboxes.DeleteLabelAsync: DELETE /v1/inboxes/inboxId/labels/labelId
+Inboxes.DeleteThreadAsync: DELETE /v1/inboxes/inboxId/threads/threadId
+Inboxes.ForwardAsync: POST /v1/inboxes/inboxId/threads/threadId/emails/emailId/forward {"x":1}
+Inboxes.GetAsync: GET /v1/inboxes/inboxId
+Inboxes.GetDraftAsync: GET /v1/inboxes/inboxId/drafts/draftId
+Inboxes.GetThreadAsync: GET /v1/inboxes/inboxId/threads/threadId
+Inboxes.GetThreadEmailAsync: GET /v1/inboxes/inboxId/threads/threadId/emails/emailId
+Inboxes.ListAsync: GET /v1/inboxes
+Inboxes.ListDraftsAsync: GET /v1/inboxes/inboxId/drafts?limit=5
+Inboxes.ListLabelsAsync: GET /v1/inboxes/inboxId/labels
+Inboxes.ListThreadEmailsAsync: GET /v1/inboxes/inboxId/threads/threadId/emails
+Inboxes.ListThreadsAsync: GET /v1/inboxes/inboxId/threads?limit=5
+Inboxes.RemoveThreadLabelAsync: DELETE /v1/inboxes/inboxId/threads/threadId/labels/labelId
+Inboxes.ReplyAsync: POST /v1/inboxes/inboxId/threads/threadId/emails/emailId/reply {"x":1}
+Inboxes.SearchThreadsAsync: GET /v1/inboxes/inboxId/threads/search?limit=5
+Inboxes.SendAsync: POST /v1/inboxes/inboxId/emails {"x":1}
+Inboxes.SendDraftAsync: POST /v1/inboxes/inboxId/drafts/draftId/send {"expected_updated_at":"expectedUpdatedAt"}
+Inboxes.SetThreadLabelsAsync: PUT /v1/inboxes/inboxId/threads/threadId/labels {"x":1}
+Inboxes.UpdateAsync: PATCH /v1/inboxes/inboxId {"x":1}
+Inboxes.UpdateDraftAsync: PATCH /v1/inboxes/inboxId/drafts/draftId {"x":1}
+Inboxes.UpdateLabelAsync: PATCH /v1/inboxes/inboxId/labels/labelId {"x":1}
+Inboxes.UpdateThreadAsync: PATCH /v1/inboxes/inboxId/threads/threadId {"x":1}
+Marketing.GetSettingsAsync: GET /v1/marketing/settings
+Marketing.UpdateSettingsAsync: PUT /v1/marketing/settings {"x":1}
+Marketing.UsageAsync: GET /v1/marketing/usage
+Segments.CreateAsync: POST /v1/segments {"x":1}
+Segments.DeleteAsync: DELETE /v1/segments/segmentId
+Segments.GetAsync: GET /v1/segments/segmentId
+Segments.ListAsync: GET /v1/segments
+Segments.ListContactsAsync: GET /v1/segments/segmentId/contacts?limit=5
+Segments.PreviewAsync: POST /v1/segments/preview {"conditions":{"x":1}}
+Segments.UpdateAsync: PATCH /v1/segments/segmentId {"x":1}
+Streams.CreateAsync: POST /v1/streams {"x":1}
+Streams.DeleteAsync: DELETE /v1/streams/name
+Streams.GetAsync: GET /v1/streams/name
+Streams.ListAsync: GET /v1/streams
+Streams.UpdateAsync: PATCH /v1/streams/name {"x":1}
+Suppressions.CreateAsync: POST /v1/suppressions {"x":1}
+Suppressions.DeleteAsync: DELETE /v1/suppressions/suppressionId
+Suppressions.ListAsync: GET /v1/suppressions?limit=5
+Templates.CreateAsync: POST /v1/templates {"x":1}
+Templates.DeleteAsync: DELETE /v1/templates/templateId
+Templates.DuplicateAsync: POST /v1/templates/templateId/duplicate
+Templates.GetAsync: GET /v1/templates/templateId
+Templates.GetVersionAsync: GET /v1/templates/templateId/versions/2
+Templates.ListAsync: GET /v1/templates?limit=5
+Templates.ListVersionsAsync: GET /v1/templates/templateId/versions?limit=5
+Templates.PublishAsync: POST /v1/templates/templateId/publish
+Templates.RestoreVersionAsync: POST /v1/templates/templateId/versions/2/restore
+Templates.UpdateAsync: PATCH /v1/templates/templateId {"x":1}
+Topics.CreateAsync: POST /v1/topics {"x":1}
+Topics.DeleteAsync: DELETE /v1/topics/topicId
+Topics.GetAsync: GET /v1/topics/topicId
+Topics.ListAsync: GET /v1/topics
+Topics.UpdateAsync: PATCH /v1/topics/topicId {"x":1}
+Webhooks.CreateAsync: POST /v1/webhooks {"x":1}
+Webhooks.DeleteAsync: DELETE /v1/webhooks/webhookId
+Webhooks.GetAsync: GET /v1/webhooks/webhookId
+Webhooks.ListAsync: GET /v1/webhooks?limit=5
+Webhooks.ListDeliveriesAsync: GET /v1/webhooks/deliveries?limit=5
+Webhooks.ListEventTypesAsync: GET /v1/webhooks/events
+Webhooks.ReplayDeliveryAsync: POST /v1/webhooks/deliveries/deliveryId/replay
+Webhooks.TestAsync: POST /v1/webhooks/webhookId/test
+Webhooks.UpdateAsync: PATCH /v1/webhooks/webhookId {"x":1}
+Workspaces.ListAuditLogAsync: GET /v1/workspaces/audit-log?limit=5
+Workspaces.UsageAsync: GET /v1/workspaces/usage
