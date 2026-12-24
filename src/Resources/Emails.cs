@@ -35,6 +35,13 @@ public sealed class Emails : Resource
     public Task<JsonObject> ListAsync(object? filter = null, CancellationToken cancellationToken = default) =>
         FetchAsync("/v1/emails", filter, cancellationToken);
 
+    /// <summary><c>GET /v1/emails/events</c>: the events of all emails, oldest first, for copying them into
+    /// a warehouse. Takes <c>after</c> (the <c>next_cursor</c> of the page before), <c>type</c> (such as
+    /// <c>email.delivered,email.bounced</c>), <c>since</c> (RFC 3339) and <c>limit</c> (100 by default, at
+    /// most 1000). An event is listed about a minute after it was recorded.</summary>
+    public Task<JsonObject> ListEventsAsync(object? filter = null, CancellationToken cancellationToken = default) =>
+        FetchAsync("/v1/emails/events", filter, cancellationToken);
+
     /// <summary><c>PATCH /v1/emails/{id}</c>: moves a scheduled email to a new <c>scheduled_at</c> in the
     /// future (<c>400 invalid_scheduled_at</c> otherwise), and adds an <c>email.rescheduled</c> event.
     /// Fails with <c>409 cannot_reschedule</c> once it is no longer <c>scheduled</c>.</summary>

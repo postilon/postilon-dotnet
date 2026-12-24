@@ -22,7 +22,7 @@ namespace Postilon;
 public sealed class PostilonClient
 {
     /// <summary>This library's version.</summary>
-    public const string Version = "1.0.0";
+    public const string Version = "1.1.0";
 
     /// <summary>The API's address.</summary>
     public const string DefaultBaseUrl = "https://api.postilon.com";

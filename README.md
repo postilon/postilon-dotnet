@@ -150,7 +150,7 @@ Answer with a `2xx` within 8 seconds and do slow work afterwards. Events can arr
 
 | Resource | Methods |
 | --- | --- |
-| `Emails` | `SendAsync(fields, idempotencyKey)`, `SendBatchAsync(emails, idempotencyKey, batchValidation)`, `GetAsync(emailId)`, `ListAsync(filter)`, `UpdateAsync(emailId, fields)`, `CancelAsync(emailId)`, `CheckAsync(fields)`, `ValidateAsync(email)`, `ValidateBatchAsync(emails)`, `ShareAsync(emailId)`, `ExportCsvAsync(filter)` |
+| `Emails` | `SendAsync(fields, idempotencyKey)`, `SendBatchAsync(emails, idempotencyKey, batchValidation)`, `GetAsync(emailId)`, `ListAsync(filter)`, `ListEventsAsync(filter)`, `UpdateAsync(emailId, fields)`, `CancelAsync(emailId)`, `CheckAsync(fields)`, `ValidateAsync(email)`, `ValidateBatchAsync(emails)`, `ShareAsync(emailId)`, `ExportCsvAsync(filter)` |
 | `Domains` | `CreateAsync(fields)`, `ListAsync(filter)`, `GetAsync(domainId)`, `VerifyAsync(domainId)`, `GetConnectLinkAsync(domainId)`, `GetZoneFileAsync(domainId)`, `GetDmarcReportAsync(domainId, filter)`, `UpdateAsync(domainId, fields)`, `DeleteAsync(domainId)`, `GetTrackingAsync(domainId)`, `SetTrackingAsync(domainId, fields)`, `VerifyTrackingAsync(domainId)`, `DeleteTrackingAsync(domainId)` |
 | `Templates` | `CreateAsync(fields)`, `ListAsync(filter)`, `GetAsync(templateId)`, `UpdateAsync(templateId, fields)`, `PublishAsync(templateId)`, `DuplicateAsync(templateId)`, `ListVersionsAsync(templateId, filter)`, `GetVersionAsync(templateId, version)`, `RestoreVersionAsync(templateId, version)`, `DeleteAsync(templateId)` |
 | `Files` | `UploadAsync(fields)`, `ListAsync(filter)`, `DeleteAsync(fileId)` |
@@ -189,6 +189,20 @@ do
         Console.WriteLine($"{bounced!["id"]} {bounced["to"]}");
     }
     offset += (int)page["count"]!;
+} while ((bool)page["has_more"]!);
+```
+
+`Emails.ListEventsAsync` goes by cursor instead, oldest first, to copy the events of all emails into a warehouse. Go on from the last cursor on each run ([guide](https://postilon.com/docs/log-tools#a-warehouse)):
+
+```csharp
+var after = await LoadCursorAsync(); // null the first time
+JsonObject page;
+do
+{
+    page = await postilon.Emails.ListEventsAsync(new { after, limit = 1000 });
+    await StoreAsync(page["data"]!.AsArray());
+    after = (string?)page["next_cursor"];
+    await SaveCursorAsync(after);
 } while ((bool)page["has_more"]!);
 ```
 
