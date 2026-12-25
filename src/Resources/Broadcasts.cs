@@ -56,4 +56,9 @@ public sealed class Broadcasts : Resource
     /// <c>offset</c>.</summary>
     public Task<JsonObject> ListRecipientsAsync(string broadcastId, object? filter = null, CancellationToken cancellationToken = default) =>
         FetchAsync($"/v1/broadcasts/{Id(broadcastId)}/recipients", filter, cancellationToken);
+
+    /// <summary><c>GET /v1/broadcasts/{id}/recipients/export.csv</c>: every email of the broadcast as CSV
+    /// text, with when it was delivered, first opened and first clicked.</summary>
+    public Task<string> ExportRecipientsCsvAsync(string broadcastId, CancellationToken cancellationToken = default) =>
+        TextAsync($"/v1/broadcasts/{Id(broadcastId)}/recipients/export.csv", cancellationToken: cancellationToken);
 }

@@ -23,6 +23,7 @@ Broadcasts.ChooseWinnerAsync: POST /v1/broadcasts/broadcastId/winner {"winner":"
 Broadcasts.CreateAsync: POST /v1/broadcasts {"x":1}
 Broadcasts.DeleteAsync: DELETE /v1/broadcasts/broadcastId
 Broadcasts.DuplicateAsync: POST /v1/broadcasts/broadcastId/duplicate
+Broadcasts.ExportRecipientsCsvAsync: GET /v1/broadcasts/broadcastId/recipients/export.csv
 Broadcasts.GetAsync: GET /v1/broadcasts/broadcastId
 Broadcasts.ListAsync: GET /v1/broadcasts?limit=5
 Broadcasts.ListRecipientsAsync: GET /v1/broadcasts/broadcastId/recipients?limit=5
