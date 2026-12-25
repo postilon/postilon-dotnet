@@ -70,6 +70,7 @@ Emails.ExportCsvAsync: GET /v1/emails/export.csv?limit=5
 Emails.GetAsync: GET /v1/emails/emailId
 Emails.ListAsync: GET /v1/emails?limit=5
 Emails.ListEventsAsync: GET /v1/emails/events?limit=5
+Emails.ResendAsync: POST /v1/emails/emailId/resend {"x":1}
 Emails.SendAsync: POST /v1/emails {"x":1}
 Emails.SendBatchAsync: POST /v1/emails/batch {"x":1}
 Emails.ShareAsync: POST /v1/emails/emailId/share
@@ -148,6 +149,8 @@ Streams.ListAsync: GET /v1/streams
 Streams.UpdateAsync: PATCH /v1/streams/name {"x":1}
 Suppressions.CreateAsync: POST /v1/suppressions {"x":1}
 Suppressions.DeleteAsync: DELETE /v1/suppressions/suppressionId
+Suppressions.ExportCsvAsync: GET /v1/suppressions/export.csv
+Suppressions.ImportCsvAsync: POST /v1/suppressions/import (form)
 Suppressions.ListAsync: GET /v1/suppressions?limit=5
 Templates.CreateAsync: POST /v1/templates {"x":1}
 Templates.DeleteAsync: DELETE /v1/templates/templateId
@@ -171,6 +174,8 @@ Webhooks.ListAsync: GET /v1/webhooks?limit=5
 Webhooks.ListDeliveriesAsync: GET /v1/webhooks/deliveries?limit=5
 Webhooks.ListEventTypesAsync: GET /v1/webhooks/events
 Webhooks.ReplayDeliveryAsync: POST /v1/webhooks/deliveries/deliveryId/replay
+Webhooks.ReplayFailedAsync: POST /v1/webhooks/webhookId/replay-failed
+Webhooks.RotateSecretAsync: POST /v1/webhooks/webhookId/rotate-secret {"x":1}
 Webhooks.TestAsync: POST /v1/webhooks/webhookId/test
 Webhooks.UpdateAsync: PATCH /v1/webhooks/webhookId {"x":1}
 Workspaces.ListAuditLogAsync: GET /v1/workspaces/audit-log?limit=5

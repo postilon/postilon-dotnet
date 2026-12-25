@@ -53,6 +53,14 @@ public sealed class Emails : Resource
     public Task<JsonObject> CancelAsync(string emailId, CancellationToken cancellationToken = default) =>
         CallAsync("POST", $"/v1/emails/{Id(emailId)}/cancel", cancellationToken: cancellationToken);
 
+    /// <summary><c>POST /v1/emails/{id}/resend</c>: sends an email again, as a new email with the same
+    /// content, to the same people or to those in <c>to</c>. For email sent through the API or SMTP whose
+    /// content is still stored; fails with <c>409 cannot_resend</c> while it waits to be sent.
+    /// <paramref name="idempotencyKey"/> is sent as the <c>Idempotency-Key</c> header.</summary>
+    public Task<JsonObject> ResendAsync(
+        string emailId, object? fields = null, string? idempotencyKey = null, CancellationToken cancellationToken = default) =>
+        CallAsync("POST", $"/v1/emails/{Id(emailId)}/resend", fields, idempotencyKey, cancellationToken);
+
     /// <summary><c>POST /v1/emails/check</c>: looks for problems in an email without sending it, and opens
     /// its links. Takes <c>from</c>, <c>subject</c>, <c>html</c> and <c>text</c>. At most 20 a
     /// minute.</summary>

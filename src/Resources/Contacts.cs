@@ -64,19 +64,8 @@ public sealed class Contacts : Resource
     /// <summary><c>POST /v1/contacts/imports</c>: imports a CSV file with a header row, all or nothing. Takes
     /// <c>column_map</c>, <c>on_conflict</c> (<c>upsert</c> or <c>skip</c>), <c>segments</c> and
     /// <c>topics</c>, such as <c>new { segments = new[] { new { id = "seg_…" } } }</c>.</summary>
-    public Task<JsonObject> ImportCsvAsync(byte[] csv, object? fields = null, CancellationToken cancellationToken = default)
-    {
-        var form = new MultipartFormDataContent();
-        foreach (var (name, value) in JsonNode.Parse(PostilonClient.ToJson(fields ?? new { }))!.AsObject())
-        {
-            if (value is not null) // text as it is, the rest as JSON
-            {
-                form.Add(new StringContent(value.ToString()), name);
-            }
-        }
-        form.Add(new ByteArrayContent(csv), "file", "contacts.csv");
-        return CallAsync("POST", "/v1/contacts/imports", form, cancellationToken: cancellationToken);
-    }
+    public Task<JsonObject> ImportCsvAsync(byte[] csv, object? fields = null, CancellationToken cancellationToken = default) =>
+        UploadCsvAsync("/v1/contacts/imports", "contacts.csv", csv, fields, cancellationToken);
 
     /// <summary>Recent imports.</summary>
     public Task<JsonObject> ListImportsAsync(CancellationToken cancellationToken = default) =>

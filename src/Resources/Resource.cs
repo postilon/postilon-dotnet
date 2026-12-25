@@ -23,6 +23,21 @@ public abstract class Resource
         string verb, string path, object? body = null, string? idempotencyKey = null, CancellationToken cancellationToken = default) =>
         Client.JsonAsync(new HttpMethod(verb), path, body, [new("Idempotency-Key", idempotencyKey)], cancellationToken);
 
+    /// <summary>Posts a CSV as a file, with <paramref name="fields"/> as the form's other fields.</summary>
+    private protected Task<JsonObject> UploadCsvAsync(string path, string filename, byte[] csv, object? fields, CancellationToken cancellationToken)
+    {
+        var form = new MultipartFormDataContent();
+        foreach (var (name, value) in JsonNode.Parse(PostilonClient.ToJson(fields ?? new { }))!.AsObject())
+        {
+            if (value is not null) // text as it is, the rest as JSON
+            {
+                form.Add(new StringContent(value.ToString()), name);
+            }
+        }
+        form.Add(new ByteArrayContent(csv), "file", filename);
+        return CallAsync("POST", path, form, cancellationToken: cancellationToken);
+    }
+
     /// <summary>An ID, name or address as one segment of a path. Without one, the path would name the whole collection.</summary>
     private protected static string Id(string value) =>
         string.IsNullOrEmpty(value) ? throw new ArgumentException("An ID is required", nameof(value)) : Uri.EscapeDataString(value);
